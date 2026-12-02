@@ -1,0 +1,123 @@
+/* ====== 动画原本的样式 ====== */
+@font-face { font-family: 'Plex'; font-weight: 400; font-display: block; src: url(fonts/IBMPlexSans-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'Plex'; font-weight: 600; font-display: block; src: url(fonts/IBMPlexSans-SemiBold.woff2) format('woff2'); }
+:root { --u: 1px; --ink: 232, 238, 246; }
+html, body { margin: 0; height: 100%; background: #04070c; overflow: hidden; }
+canvas { position: fixed; left: 0; top: 0; display: block; z-index: 1; }
+#field { width: 100vw; height: 100vh; }
+
+/* 动画原本隐藏的 caption，保留它防止代码报错，但隐藏掉 */
+#caption { display: none; }
+#credit { display: none; }
+
+/* ====== 你的登录框样式 ====== */
+.login {
+    width: 400px;
+    padding: 35px 30px;
+    
+    /* 1. 绝对居中 */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* 2. 极暗的磨砂玻璃质感 */
+    background: rgba(15, 20, 30, 0.65); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* 3. 科技感圆角与过渡 */
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    
+    /* 4. 核心：使用多层阴影制造赛博朋克发光感 */
+    /* 第一层是深色落影，第二层是向外扩散的青蓝色光晕 */
+    box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(74, 175, 255, 0.15),
+    inset 0 0 20px rgba(74, 175, 255, 0.05);
+    
+    /* 文字颜色强制白色（如果没有子元素定义的话） */
+    color: #e2e8f0;
+    z-index: 10;
+}
+
+.form { margin: 20px;}
+.form-item { margin-bottom: 15px; } /* 每个表单项之间的间距 */
+.form-item label { display: block; margin-bottom: 5px; } /* 标签在输入框上方 */
+.form-item input { width: 100%; padding: 8px; box-sizing: border-box; } /* 输入框占满宽度，内边距 8px */
+.form-zhanghao, .form-mima { margin-bottom: 15px; } /* 用户名和密码输入框之间的间距 */
+.form-dl { display: flex; justify-content: center; margin: 20px 0; } /* 登录按钮居中 */
+.form-item input, .dl-sr {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    
+    /* 背景半透明：使用 rgba(红,绿,蓝,透明度) */
+    background-color: rgba(255, 255, 255, 0.1); 
+    
+    /* 边框稍微透明，看起来更柔和 */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    /* 输入的文字和光标设为白色 */
+    color: #ffffff;
+    
+    border-radius: 5px;
+    
+    /* 去除浏览器默认的点击发光边框 */
+    outline: none; 
+    
+    /* 添加一个平滑过渡动画，点的时候更好看 */
+    transition: all 0.3s ease;
+}
+
+/* 当用户点击输入框（聚焦）时，让边框变白一点，背景再亮一点点 */
+.form-item input:focus, .dl-sr:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 修改输入框内占位符（Placeholder）的颜色，让提示文字也变成半透明白色 */
+.form-item input::placeholder, .dl-sr::placeholder {
+    color: white;
+}
+
+.dl-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+/* ====== 鼠标点击 Emoji/文字 特效 ====== */
+/* 文字的基础样式（复用你刚才的） */
+.click-text {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ffff;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    animation: floatUp 1.5s ease-out forwards;
+}
+
+/* 如果是 Emoji，去掉发光，字号稍微大一点 */
+.click-text.is-emoji {
+    font-size: 26px;
+    text-shadow: none; 
+}
+
+@keyframes floatUp {
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0);
+    }
+}
