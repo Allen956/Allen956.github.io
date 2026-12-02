@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>登录页</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style></style>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <!-- 动画的画布 -->
+  <canvas id="field"></canvas>
+
+  <!-- 给动画引擎塞入必须的空壳元素，防止它报错 -->
+  <div id="caption">
+    <div id="grid"></div>
+    <div id="lead"></div>
+    <div id="meta"></div>
+    <div id="mix"></div>
+    <div id="note"></div>
+  </div>
+  <div id="credit"></div>
+
+  <!-- 登录框 -->
+  <div class='login'>
+    <form action="" class='form'>
+      <h1 style="margin-top:0; text-align:center;">Hello, 乡里别!</h1>
+      <div class='form-zhanghao'>
+        <label for='username'><p>Name</p></label>
+        <input type='text' class='dl-sr' id='username' name='username' placeholder='请输入用户名'>
+      </div>
+      <div class='form-mima'>
+        <label for='password'><p>Password</p></label>
+        <input type='password' class='dl-sr' id='password' name='password' placeholder='请输入密码'>
+      </div>
+      <div class='form-dl'>
+        <button type='submit' class="dl-button">Login</button>
+      </div>
+    </form>
+  </div>
+  
+  <canvas id="field"></canvas>
+  <script src="js/dianji.js"></script>
+  <script src="js/current.js"></script>
+
+</body>
+</html>
