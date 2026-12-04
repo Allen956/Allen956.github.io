@@ -12,7 +12,8 @@ canvas { position: fixed; left: 0; top: 0; display: block; z-index: 1; }
 
 /* ====== 你的登录框样式 ====== */
 .login {
-    width: 400px;
+    width：80%
+    max-width: 400px;
     padding: 35px 30px;
     
     /* 1. 绝对居中 */
