@@ -123,10 +123,3 @@ canvas { position: fixed; left: 0; top: 0; display: block; z-index: 1; }
         transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0);
     }
 }
-@media (max-width: 600px) {
-  .login-box {
-    width: 80%;
-    max-width: none;
-    padding: 20px;
-  }
-}
